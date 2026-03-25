@@ -1,0 +1,71 @@
+spring:
+  application:
+    name: easytravel
+  ai:
+    dashscope:
+      api-key: sk-22749d3b8ab34cb1bc8b93e888872a81
+      chat:
+        options:
+          model: qwen-flash
+          temperature: 0.7
+          top-p: 0.8
+    mcp:
+      client:
+        stdio:
+          servers-configuration: classpath:mcp-servers.json
+
+  datasource:
+    driver-class-name: org.sqlite.JDBC
+    url: jdbc:sqlite:D:/code/easy-travel/data/easytravel.db
+    username: shooter
+    password: 123456789
+  datasource-pg:
+    url: jdbc:postgresql://192.168.80.128:5432/easytravel_rag
+    username: easytravel
+    password: 123456789
+    driver-class-name: org.postgresql.Driver
+tavily:
+  base-url: https://api.tavily.com
+  api-key: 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
+  topic: general
+  search-depth: basic
+  max-results: 5
+  include-raw-content: markdown
+  country: china
+
+
+easytravel:
+  agent:
+    max-steps: 8
+  tools:
+    qweather:
+      key: a648f8ec974f4782af9b589d6eeb11e1   # 建议用环境变量注入
+rag:
+  pg:
+    schema: rag          # 如果你是用 public，就写 public；若用 rag，就写 rag
+    table: vector_store     # 你 PgVectorStoreConfig 里设置的表名
+    dimension: 1024         # 要与嵌入模型的向量维度一致
+server:
+  port: 8123
+  servlet:
+    context-path: /api
+logging:
+  level:
+    root: info
+    com.example.easytravel: debug  # 可更具体指定你的包名或类
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+  group-configs:
+    - group: 'default'
+      paths-to-match: '/**'
+      packages-to-scan: com.example.easytravel.controller
+
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn

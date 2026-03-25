@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>控制器切换测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .controller-buttons {
+            margin: 20px 0;
+        }
+        button {
+            margin: 5px;
+            padding: 10px 15px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        button.active {
+            background-color: #2196F3;
+        }
+        #response {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-top: 20px;
+            min-height: 100px;
+            background-color: #f9f9f9;
+        }
+        .loading {
+            color: #666;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <h1>控制器切换测试</h1>
+    
+    <div class="controller-buttons">
+        <button id="agent" onclick="switchController('agent')">Agent Controller</button>
+        <button id="chat" onclick="switchController('chat')">Chat Controller</button>
+        <button id="rag" onclick="switchController('rag')">RAG Controller</button>
+        <button id="mcp" onclick="switchController('mcp')">MCP Controller</button>
+        <button id="tool" onclick="switchController('tool')">Tool Controller</button>
+</div>
+    
+    <textarea id="query" rows="4" cols="50" placeholder="请输入您的问题...">北京天气怎么样？</textarea>
+    <br>
+    <button onclick="sendQuery()">发送查询</button>
+    
+    <div id="response"></div>
+
+    <script>
+        let currentController = 'agent';
+        
+        function switchController(controller) {
+            currentController = controller;
+            
+            // 更新按钮样式
+            document.querySelectorAll('.controller-buttons button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById(controller).classList.add('active');
+        }
+        
+        async function sendQuery() {
+            const query = document.getElementById('query').value;
+            const responseElement = document.getElementById('response');
+            
+            if (!query.trim()) {
+                alert('请输入查询内容');
+                return;
+            }
+            
+            // 显示加载状态
+            responseElement.innerHTML = '<div class="loading">正在处理中...</div>';
+            
+            try {
+                let endpoint;
+                switch(currentController) {
+                    case 'agent':
+                        endpoint = '/api/travel/agent/dynamic';
+                        break;
+                    case 'chat':
+                        endpoint = '/api/travel/chat';
+                        break;
+                    case 'rag':
+                        endpoint = '/api/travel/rag';
+                        break;
+                    case 'mcp':
+                        endpoint = '/api/travel/mcp';
+                        break;
+                    case 'tool':
+                        endpoint = '/api/travel/tool-call';
+                        break;
+                    default:
+                        endpoint = '/api/travel/agent/dynamic';
+                }
+                
+                const response = await fetch(`http://localhost:8123${endpoint}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'text/plain',
+                        'chatId': 'test123'
+                    },
+                    body: query
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const reader = response.body.getReader();
+                const decoder = new TextDecoder();
+                responseElement.innerHTML = ''; // 清空之前的内容
+                
+                while (true) {
+                    const { done, value } = await reader.read();
+                    if (done) break;
+                    
+                    const text = decoder.decode(value, { stream: true });
+                    responseElement.innerHTML += text;
+                    // 滚动到最新内容
+                    responseElement.scrollTop = responseElement.scrollHeight;
+                }
+                
+            } catch (error) {
+                responseElement.innerHTML = `<div style="color: red;">错误: ${error.message}</div>`;
+            }
+        }
+        
+        // 默认激活agent控制器
+        document.getElementById('agent').classList.add('active');
+    </script>
+</body>
+</html>

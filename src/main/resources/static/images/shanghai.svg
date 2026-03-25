@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <!-- 背景 -->
+  <rect width="800" height="600" fill="#f0f8ff"/>
+  
+  <!-- 天空 -->
+  <rect width="800" height="400" fill="#87ceeb"/>
+  
+  <!-- 云朵 -->
+  <g fill="#ffffff">
+    <ellipse cx="150" cy="100" rx="40" ry="30"/>
+    <ellipse cx="180" cy="80" rx="50" ry="40"/>
+    <ellipse cx="210" cy="100" rx="40" ry="30"/>
+    <ellipse cx="650" cy="120" rx="35" ry="25"/>
+    <ellipse cx="680" cy="100" rx="45" ry="35"/>
+    <ellipse cx="710" cy="120" rx="35" ry="25"/>
+  </g>
+  
+  <!-- 地平线 -->
+  <line x1="0" y1="400" x2="800" y2="400" stroke="#000000" stroke-width="2"/>
+  
+  <!-- 上海标志性建筑 - 东方明珠 -->
+  <g>
+    <!-- 底部球体 -->
+    <circle cx="400" cy="380" r="30" fill="#ff9900"/>
+    
+    <!-- 中部球体 -->
+    <circle cx="400" cy="300" r="20" fill="#ffcc00"/>
+    
+    <!-- 顶部球体 -->
+    <circle cx="400" cy="240" r="15" fill="#ffcc00"/>
+    
+    <!-- 塔柱 -->
+    <path d="M395,200 L405,200 L405,350 L395,350 Z" fill="#ff9900"/>
+    <path d="M390,350 L410,350 L410,380 L390,380 Z" fill="#ff9900"/>
+    
+    <!-- 天线 -->
+    <line x1="400" y1="200" x2="400" y2="150" stroke="#ff9900" stroke-width="3"/>
+    <polygon points="400,150 395,160 405,160" fill="#ffcc00"/>
+  </g>
+  
+  <!-- 上海标志性建筑 - 金茂大厦 -->
+  <g transform="translate(320, 200)">
+    <polygon points="-30,0 -25,180 25,180 30,0" fill="#c0c0c0"/>
+    <polygon points="-25,0 -20,180 20,180 25,0" fill="#e0e0e0"/>
+    <polygon points="-20,0 -15,180 15,180 20,0" fill="#c0c0c0"/>
+    <polygon points="-15,0 -10,180 10,180 15,0" fill="#e0e0e0"/>
+    <polygon points="-10,0 -5,180 5,180 10,0" fill="#c0c0c0"/>
+    <polygon points="-5,0 0,180 0,180 5,0" fill="#e0e0e0"/>
+    
+    <!-- 顶部 -->
+    <polygon points="-30,0 -15,-30 15,-30 30,0" fill="#d0d0d0"/>
+    <polygon points="-20,0 -10,-20 10,-20 20,0" fill="#e0e0e0"/>
+  </g>
+  
+  <!-- 上海标志性建筑 - 上海中心大厦 -->
+  <g transform="translate(480, 180)">
+    <path d="M-30,0 C-25,-50 -15,-100 0,-150 C15,-100 25,-50 30,0 L30,200 L-30,200 Z" fill="#a0a0a0"/>
+    <path d="M-25,0 C-20,-40 -10,-80 0,-120 C10,-80 20,-40 25,0 L25,200 L-25,200 Z" fill="#b0b0b0"/>
+    <path d="M-20,0 C-15,-30 -5,-60 0,-90 C5,-60 15,-30 20,0 L20,200 L-20,200 Z" fill="#c0c0c0"/>
+    
+    <!-- 顶部 -->
+    <path d="M-30,0 C-20,-30 0,-60 20,-30 C0,-60 -20,-30 -30,0 Z" fill="#d0d0d0"/>
+  </g>
+  
+  <!-- 黄浦江 -->
+  <rect x="0" y="400" width="800" height="200" fill="#1e90ff"/>
+  
+  <!-- 江面反射 -->
+  <path d="M320,400 L320,500" stroke="#ffffff" stroke-width="2" stroke-dasharray="5,5"/>
+  <path d="M400,400 L400,520" stroke="#ffffff" stroke-width="2" stroke-dasharray="5,5"/>
+  <path d="M480,400 L480,530" stroke="#ffffff" stroke-width="2" stroke-dasharray="5,5"/>
+  
+  <!-- 小船 -->
+  <g transform="translate(200, 450)">
+    <path d="M-20,0 L20,0 L0,-15 Z" fill="#8b4513"/>
+    <line x1="0" y1="-15" x2="0" y2="20" stroke="#8b4513" stroke-width="2"/>
+    <rect x="-5" y="-5" width="10" height="10" fill="#ffffff"/>
+  </g>
+  
+  <!-- 文字标记 -->
+  <text x="400" y="580" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" fill="#000000">上海</text>
+</svg>
